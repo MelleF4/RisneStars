@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="nl">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Risne Stars - De basketbalvereniging van Rijssen sinds 1973. Voor jong en oud.">
+
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#F2C230">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Risne Stars">
+    <link rel="apple-touch-icon" href="/img/icon-192.png">
+
+    <!-- Performance: Resource Hints -->
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="preconnect" href="https://ljaohvfbajnemvowoktw.supabase.co" crossorigin>
+    <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
+    <link rel="dns-prefetch" href="https://ljaohvfbajnemvowoktw.supabase.co">
+
+    <title>Risne Stars - Basketbalvereniging Rijssen</title>
+
+    <!-- Performance: Optimized CSS Loading -->
+    <link rel="preload" href="css/style.css" as="style">
+    <link rel="stylesheet" href="css/style.css" media="print" onload="this.media='all'">
+    <noscript>
+        <link rel="stylesheet" href="css/style.css">
+    </noscript>
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="/">
+                <img src="img/logo.png" class="brand__logo" alt="Risne Stars logo">
+                <span class="brand__text"><strong>Risne</strong> Stars</span>
+            </a>
+            <nav class="nav" id="nav">
+                <ul class="nav__list">
+                    <li><a href="/" class="nav__link active">Home</a></li>
+                    <li><a href="nieuws" class="nav__link">Nieuws</a></li>
+                    <li><a href="uitslagen" class="nav__link">Programma & Uitslagen</a></li>
+                    <li><a href="teams" class="nav__link">Teams</a></li>
+                    <li><a href="sponsors" class="nav__link">Sponsors</a></li>
+                    <li><a href="over-ons" class="nav__link">Over Ons</a></li>
+                    <li><a href="contact" class="nav__link">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="header-actions">
+                <a href="lid-worden" class="btn btn--accent">Word Lid</a>
+                <button class="burger" id="burger" aria-label="Menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container hero-inner">
+            <div class="hero-left">
+                <span class="eyebrow">SINDS 1973 – RISNE STARS</span>
+                <h1>Passie. Teamwork. Ambitie.</h1>
+                <p class="lead">De basketbalvereniging van Rijssen – voor jong en oud. Nieuws, wedstrijden en teams
+                    overzichtelijk op één plek.</p>
+                <div class="hero-ctas">
+                    <a href="uitslagen" class="btn">Bekijk uitslagen</a>
+                    <a href="teams" class="btn btn--ghost">Onze teams</a>
+                </div>
+                <div class="stats-row">
+                    <div class="stat">
+                        <div class="stat-value">300+</div>
+                        <div class="stat-label">Leden</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value">10</div>
+                        <div class="stat-label">Teams</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value">1973</div>
+                        <div class="stat-label">Opgericht</div>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-right">
+                <div class="hero-card">
+                    <img src="img/hero.jpg" alt="Basketbal actie" class="hero-img" loading="eager" decoding="async">
+                    <div class="hero-overlay">Kom proeftrainen – dinsdag & donderdag</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="panel">
+        <div class="container grid-3">
+            <a class="card card--link" href="nieuws">
+                <div class="card-icon">📰</div>
+                <h3>Laatste nieuws</h3>
+                <p>Uitslagen, verslagen en clubupdates.</p>
+            </a>
+            <a class="card card--link" href="uitslagen">
+                <div class="card-icon">📅</div>
+                <h3>Wedstrijden</h3>
+                <p>Programma & uitslagen.</p>
+            </a>
+            <a class="card card--link" href="sponsors">
+                <div class="card-icon">⭐</div>
+                <h3>Onze sponsoren</h3>
+                <p>Bekijk wie ons ondersteunt.</p>
+            </a>
+        </div>
+    </section>
+
+    <section class="sponsor-banner-section">
+        <div class="container text-center mb-4">
+            <span class="eyebrow">Onze Partners</span>
+        </div>
+        <div class="sponsor-track" id="sponsor-track">
+            <!-- Dynamically populated -->
+        </div>
+    </section>
+
+    <footer class="site-footer">
+        <div class="footer-inner container">
+            <div>&copy; <span id="year"></span> Risne Stars - Basketbalvereniging Rijssen</div>
+        </div>
+    </footer>
+
+    <!-- PWA Script -->
+    <script src="/pwa-init.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script type="module" src="js/site.js"></script>
+</body>
+
+</html>

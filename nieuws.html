@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="nl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#F2C230">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <link rel="apple-touch-icon" href="/img/icon-192.png">
+
+    <title>Nieuws - Risne Stars</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="index.html">
+                <img src="img/logo.png" class="brand__logo" alt="Risne Stars logo">
+                <span class="brand__text"><strong>Risne</strong> Stars</span>
+            </a>
+            <nav class="nav" id="nav">
+                <ul class="nav__list">
+                    <li><a href="index.html" class="nav__link">Home</a></li>
+                    <li><a href="nieuws.html" class="nav__link active">Nieuws</a></li>
+                    <li><a href="uitslagen.html" class="nav__link">Programma & Uitslagen</a></li>
+                    <li><a href="teams.html" class="nav__link">Teams</a></li>
+                    <li><a href="sponsors.html" class="nav__link">Sponsors</a></li>
+                    <li><a href="over-ons.html" class="nav__link">Over Ons</a></li>
+                    <li><a href="contact.html" class="nav__link">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="header-actions">
+                <a href="contact.html" class="btn btn--accent">Word Lid</a>
+                <button class="burger" id="burger" aria-label="Menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <section class="panel">
+        <div class="container">
+            <h1>Laatste nieuws</h1>
+            <div class="news-grid" id="news-grid">
+                <!-- Nieuws items worden hier geladen via JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <section class="sponsor-banner-section">
+        <div class="container text-center mb-4">
+            <span class="eyebrow">Onze Partners</span>
+        </div>
+        <div class="sponsor-track" id="sponsor-track">
+            <!-- Dynamically populated -->
+        </div>
+    </section>
+
+    <footer class="site-footer">
+        <div class="footer-inner container">
+            <div>&copy; <span id="year"></span> Risne Stars - Basketbalvereniging Rijssen</div>
+        </div>
+    </footer>
+
+    <script src="/pwa-init.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script type="module" src="js/site.js"></script>
+
+    <script>
+        // Mobile menu
+        const burger = document.getElementById('burger');
+        const nav = document.getElementById('nav');
+        if (burger && nav) {
+            burger.addEventListener('click', () => {
+                burger.classList.toggle('active');
+                nav.classList.toggle('active');
+            });
+
+            // Close menu when clicking a link
+            const navLinks = nav.querySelectorAll('.nav__link');
+            navLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    burger.classList.remove('active');
+                    nav.classList.remove('active');
+                });
+            });
+        }
+
+        // Year
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+</body>
+
+</html>

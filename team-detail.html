@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="nl">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Risne Stars – Team Detail</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="/">
+                <img src="img/logo.png" class="brand__logo" alt="Risne Stars logo">
+                <span class="brand__text"><strong>Risne</strong> Stars</span>
+            </a>
+            <nav class="nav" id="nav">
+                <ul class="nav__list">
+                    <li><a href="/" class="nav__link">Home</a></li>
+                    <li><a href="nieuws" class="nav__link">Nieuws</a></li>
+                    <li><a href="uitslagen" class="nav__link">Uitslagen</a></li>
+                    <li><a href="teams" class="nav__link active">Teams</a></li>
+                    <li><a href="sponsors" class="nav__link">Sponsors</a></li>
+                    <li><a href="over-ons" class="nav__link">Over Ons</a></li>
+                </ul>
+            </nav>
+            <div class="header-actions">
+                <a href="lid-worden" class="btn btn--accent">Word Lid</a>
+                <button class="burger" id="burger" aria-label="Menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <section class="panel">
+        <div class="container">
+            <a href="teams" class="back-link">← Terug naar teams</a>
+
+            <div class="team-detail" id="team-detail">
+                <div style="text-align: center; padding: 40px;">
+                    <div
+                        style="display: inline-block; width: 50px; height: 50px; border: 4px solid rgba(242, 194, 48, 0.3); border-top-color: var(--gold); border-radius: 50%; animation: spin 1s linear infinite;">
+                    </div>
+                    <p style="margin-top: 16px; color: var(--muted);">Team laden...</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="site-footer">
+        <div class="footer-inner container">
+            <div>&copy; <span id="year"></span> Risne Stars</div>
+        </div>
+    </footer>
+
+    <style>
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .team-header {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 32px;
+            margin-bottom: 40px;
+        }
+
+        .team-stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+            margin: 24px 0;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 24px;
+            border-radius: 12px;
+            text-align: center;
+            border: 2px solid rgba(242, 194, 48, 0.2);
+        }
+
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--gold);
+        }
+
+        .stat-label {
+            color: var(--muted);
+            margin-top: 8px;
+        }
+
+        .info-grid {
+            display: grid;
+            gap: 16px;
+            margin: 20px 0;
+        }
+
+        .info-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px;
+            background: rgba(242, 194, 48, 0.05);
+            border-radius: 8px;
+        }
+
+        .info-label {
+            font-weight: 600;
+            color: var(--blue-900);
+        }
+
+        .info-value {
+            color: var(--muted);
+        }
+
+        .match-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px;
+            background: white;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            border: 2px solid rgba(242, 194, 48, 0.2);
+        }
+
+        .players-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 16px;
+        }
+
+        .player-card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            border: 2px solid rgba(242, 194, 48, 0.2);
+        }
+
+        .player-number {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--gold);
+        }
+
+        @media (max-width: 768px) {
+            .team-header {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+
+    <!-- Supabase CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <!-- Direct inline JavaScript -->
+    <script>
+        console.log('🟢 Team detail script start');
+
+        // Supabase setup
+        const { createClient } = supabase;
+        const SUPABASE_URL = 'https://ljaohvfbajnemvowoktw.supabase.co';
+        const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxqYW9odmZiYWpuZW12b3dva3R3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjU2ODQzNDcsImV4cCI6MjA4MTI2MDM0N30.wHZwiG9jDorcyhkExacQKb36OOsVWPYN9_FhEYIIzmg';
+        const supabaseClient = createClient(SUPABASE_URL, SUPABASE_KEY);
+
+        // Get ID from URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const teamId = urlParams.get('id');
+
+        console.log('🔍 Team ID:', teamId);
+
+        if (!teamId) {
+            document.getElementById('team-detail').innerHTML = `
+                    <div style="text-align: center; padding: 60px;">
+                        <h2>⚠️ Geen team geselecteerd</h2>
+                        <a href="teams.html" class="btn btn--accent">← Terug naar teams</a>
+                    </div>
+                `;
+        } else {
+            loadTeam(teamId);
+        }
+
+        async function loadTeam(id) {
+            try {
+                console.log('📡 Ophalen team...');
+
+                const { data, error } = await supabaseClient
+                    .from('teams')
+                    .select('*')
+                    .eq('id', id)
+                    .single();
+
+                if (error) {
+                    console.error('❌ Supabase error:', error);
+                    throw error;
+                }
+
+                console.log('✅ Team data ontvangen:', data);
+
+                if (!data) {
+                    throw new Error('Geen data gevonden');
+                }
+
+                // Haal automatisch wedstrijden op uit matches tabel
+                console.log('📡 Ophalen wedstrijden voor', data.name);
+                const teamMatches = await loadTeamMatches(data.name);
+
+                // Voeg wedstrijden toe aan team data
+                data.recent_matches = teamMatches.recent;
+                data.upcoming_matches = teamMatches.upcoming;
+
+                displayTeam(data);
+
+            } catch (error) {
+                console.error('❌ Fout:', error);
+                document.getElementById('team-detail').innerHTML = `
+                        <div style="text-align: center; padding: 60px;">
+                            <h2 style="color: #ef4444;">⚠️ Fout bij laden</h2>
+                            <p style="color: #666;">${error.message}</p>
+                            <a href="teams.html" class="btn btn--accent">← Terug naar teams</a>
+                        </div>
+                    `;
+            }
+        }
+
+        async function loadTeamMatches(teamName) {
+            try {
+                const today = new Date().toISOString().split('T')[0];
+
+                console.log('🔍 Zoeken naar wedstrijden voor:', teamName);
+
+                // Haal ALLE wedstrijden op
+                const { data: allMatchesRaw, error: errorAll } = await supabaseClient
+                    .from('matches')
+                    .select('*')
+                    .order('date', { ascending: false });
+
+                if (errorAll) {
+                    console.error('❌ Error bij ophalen alle wedstrijden:', errorAll);
+                    throw errorAll;
+                }
+
+                console.log('📊 Totaal wedstrijden in database:', allMatchesRaw?.length || 0);
+
+                // Filter handmatig - FLEXIBELE matching
+                // Match als team naam IN de wedstrijd naam zit (case-insensitive)
+                const allMatches = allMatchesRaw ? allMatchesRaw.filter(m => {
+                    const homeMatch = m.home && m.home.toLowerCase().includes(teamName.toLowerCase());
+                    const awayMatch = m.away && m.away.toLowerCase().includes(teamName.toLowerCase());
+                    return homeMatch || awayMatch;
+                }) : [];
+
+                console.log('✅ Wedstrijden gevonden voor dit team:', allMatches.length);
+
+                // Debug: toon welke wedstrijden gevonden zijn
+                if (allMatches.length > 0) {
+                    console.log('📋 Gevonden wedstrijden:', allMatches.map(m => `${m.home} vs ${m.away}`));
+                } else {
+                    console.warn('⚠️ Geen wedstrijden gevonden. Team naam in matches moet "' + teamName + '" bevatten');
+                }
+
+                // Split in recente (met score) en komende (zonder score)
+                const recent = [];
+                const upcoming = [];
+
+                if (allMatches) {
+                    allMatches.forEach(match => {
+                        // Als er een score is = gespeelde wedstrijd
+                        if (match.home_score !== null && match.home_score !== undefined) {
+                            recent.push({
+                                home: match.home,
+                                away: match.away,
+                                homeScore: match.home_score,
+                                awayScore: match.away_score,
+                                date: match.date
+                            });
+                        }
+                        // Als datum in toekomst of geen score = komende wedstrijd
+                        else if (match.date >= today) {
+                            upcoming.push({
+                                home: match.home,
+                                away: match.away,
+                                time: match.time || 'TBD',
+                                date: match.date
+                            });
+                        }
+                    });
+                }
+
+                // Sorteer: recente op datum DESC, komende op datum ASC
+                recent.sort((a, b) => new Date(b.date) - new Date(a.date));
+                upcoming.sort((a, b) => new Date(a.date) - new Date(b.date));
+
+                return {
+                    recent: recent.slice(0, 5), // Laatste 5 wedstrijden
+                    upcoming: upcoming.slice(0, 5) // Volgende 5 wedstrijden
+                };
+
+            } catch (error) {
+                console.error('❌ Fout bij ophalen wedstrijden:', error);
+                return { recent: [], upcoming: [] };
+            }
+        }
+
+        function displayTeam(team) {
+            const stats = team.stats || { wins: 0, losses: 0, avgPoints: 0, position: 0 };
+            const players = team.players || [];
+            const recentMatches = team.recent_matches || [];
+            const upcomingMatches = team.upcoming_matches || [];
+
+            const html = `
+                    <div class="team-header">
+                        <div>
+                            <img src="${team.image}" alt="${team.name}" style="width: 100%; border-radius: 12px; border: 2px solid rgba(242, 194, 48, 0.2);" onerror="this.src='img/hero.jpg'">
+                        </div>
+                        <div>
+                            <h1 style="font-size: 2.5rem; margin-bottom: 24px;">${team.name}</h1>
+                            <div class="info-grid">
+                                <div class="info-item">
+                                    <span class="info-label">Coach</span>
+                                    <span class="info-value">${team.coach || '-'}</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label">Competitie</span>
+                                    <span class="info-value">${team.competition || '-'}</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label">Trainingstijden</span>
+                                    <span class="info-value">${team.training || '-'}</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label">Aantal spelers</span>
+                                    <span class="info-value">${team.player_count || '-'}</span>
+                                </div>
+                            </div>
+                            <a href="lid-worden.html" class="btn btn--accent" style="margin-top: 16px;">Word lid van dit team</a>
+                        </div>
+                    </div>
+
+                    <div style="margin-bottom: 40px;">
+                        <h2>Seizoen statistieken</h2>
+                        <div class="team-stats-grid">
+                            <div class="stat-card">
+                                <div class="stat-value">${stats.wins}</div>
+                                <div class="stat-label">Overwinningen</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-value">${stats.losses}</div>
+                                <div class="stat-label">Verloren</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-value">${stats.avgPoints}</div>
+                                <div class="stat-label">Gem. punten</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-value">${stats.position || '-'}</div>
+                                <div class="stat-label">Positie</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="margin-bottom: 40px;">
+                        <h2>Over het team</h2>
+                        <p style="line-height: 1.8; color: var(--muted);">${team.description || 'Geen beschrijving beschikbaar.'}</p>
+                    </div>
+
+                    ${recentMatches.length > 0 ? `
+                        <div style="margin-bottom: 40px;">
+                            <h2>Recente wedstrijden</h2>
+                            ${recentMatches.map(m => `
+                                <div class="match-item">
+                                    <span style="font-weight: 600; flex: 1;">${m.home}</span>
+                                    <span style="font-weight: 700; color: var(--gold); padding: 0 20px;">${m.homeScore} - ${m.awayScore}</span>
+                                    <span style="font-weight: 600; flex: 1; text-align: right;">${m.away}</span>
+                                    <span style="color: var(--muted); font-size: 14px; margin-left: 20px;">${formatDate(m.date)}</span>
+                                </div>
+                            `).join('')}
+                        </div>
+                    ` : '<div style="margin-bottom: 40px;"><h2>Recente wedstrijden</h2><p class="muted">Nog geen recente wedstrijden.</p></div>'}
+
+                    ${players.length > 0 ? `
+                        <div style="margin-bottom: 40px;">
+                            <h2>Spelers</h2>
+                            <div class="players-grid">
+                                ${players.map(p => `
+                                    <div class="player-card">
+                                        <div class="player-number">#${p.number}</div>
+                                        <div style="font-weight: 600; margin: 8px 0;">${p.name}</div>
+                                        <div style="color: var(--muted); font-size: 14px;">${p.position}</div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    ` : '<div style="margin-bottom: 40px;"><h2>Spelers</h2><p class="muted">Spelersinformatie nog niet beschikbaar.</p></div>'}
+
+                    ${upcomingMatches.length > 0 ? `
+                        <div style="margin-bottom: 40px;">
+                            <h2>Komende wedstrijden</h2>
+                            ${upcomingMatches.map(m => `
+                                <div class="match-item">
+                                    <span style="font-weight: 600; flex: 1;">${m.home}</span>
+                                    <span style="color: var(--muted); padding: 0 20px;">${m.time}</span>
+                                    <span style="font-weight: 600; flex: 1; text-align: right;">${m.away}</span>
+                                    <span style="color: var(--muted); font-size: 14px; margin-left: 20px;">${formatDate(m.date)}</span>
+                                </div>
+                            `).join('')}
+                        </div>
+                    ` : '<div style="margin-bottom: 40px;"><h2>Komende wedstrijden</h2><p class="muted">Geen komende wedstrijden gepland.</p></div>'}
+                `;
+
+            document.getElementById('team-detail').innerHTML = html;
+            document.title = team.name + ' - Risne Stars';
+
+            console.log('✅ Team weergegeven');
+        }
+
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            const months = ['jan', 'feb', 'mrt', 'apr', 'mei', 'jun', 'jul', 'aug', 'sep', 'okt', 'nov', 'dec'];
+            return date.getDate() + ' ' + months[date.getMonth()];
+        }
+
+        // Year in footer
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Mobile menu
+        const burger = document.getElementById('burger');
+        const nav = document.getElementById('nav');
+        if (burger && nav) {
+            burger.addEventListener('click', () => {
+                burger.classList.toggle('active');
+                nav.classList.toggle('active');
+            });
+        }
+    </script>
+</body>
+
+</html>

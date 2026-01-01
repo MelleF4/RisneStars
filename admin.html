@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="nl">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Performance: Resource Hints -->
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="preconnect" href="https://ljaohvfbajnemvowoktw.supabase.co" crossorigin>
+    <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
+    <link rel="dns-prefetch" href="https://ljaohvfbajnemvowoktw.supabase.co">
+
+    <title>Risne Stars - Admin Panel</title>
+
+    <!-- Performance: Optimized CSS Loading -->
+    <link rel="preload" href="css/style.css" as="style">
+    <link rel="stylesheet" href="css/style.css" media="print" onload="this.media='all'">
+    <noscript>
+        <link rel="stylesheet" href="css/style.css">
+    </noscript>
+    <style>
+        .admin-container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .admin-tabs {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 32px;
+            border-bottom: 2px solid rgba(242, 194, 48, 0.2);
+            flex-wrap: wrap;
+        }
+
+        .admin-tab {
+            padding: 12px 24px;
+            background: none;
+            border: none;
+            font-weight: 700;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+            color: var(--muted);
+        }
+
+        .admin-tab.active {
+            color: var(--blue-900);
+            border-bottom-color: var(--gold);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.3s;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        .view-switcher {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .view-btn {
+            padding: 10px 20px;
+            background: white;
+            border: 2px solid rgba(242, 194, 48, 0.3);
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .view-btn.active {
+            background: var(--gold);
+            border-color: var(--gold);
+            color: var(--blue-900);
+        }
+
+        .admin-form {
+            background: white;
+            padding: 32px;
+            border-radius: 14px;
+            border: 2px solid rgba(242, 194, 48, 0.2);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--blue-900);
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid rgba(242, 194, 48, 0.3);
+            border-radius: 8px;
+            font-size: 15px;
+            font-family: inherit;
+            background: white;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px rgba(242, 194, 48, 0.1);
+        }
+
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .data-table {
+            width: 100%;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .data-table thead {
+            background: linear-gradient(135deg, var(--gold), #f4d06f);
+        }
+
+        .data-table th {
+            padding: 16px;
+            text-align: left;
+            font-weight: 700;
+            color: var(--blue-900);
+        }
+
+        .data-table td {
+            padding: 16px;
+            border-bottom: 1px solid rgba(242, 194, 48, 0.1);
+        }
+
+        .data-table tr:hover {
+            background: rgba(242, 194, 48, 0.05);
+        }
+
+        .action-btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+            margin-right: 8px;
+        }
+
+        .btn-delete {
+            background: #ef4444;
+            color: white;
+        }
+
+        .btn-delete:hover {
+            background: #dc2626;
+        }
+
+        .truncate {
+            max-width: 300px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--muted);
+        }
+
+        @media (max-width: 720px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="/">
+                <img src="img/logo.png" class="brand__logo" alt="Risne Stars logo">
+                <span class="brand__text"><strong>Risne</strong> Admin Panel</span>
+            </a>
+            <div class="header-actions">
+                <a href="/" class="btn btn--ghost" style="color: white; border-color: white;">← Terug naar website</a>
+                <button onclick="logout()" class="btn btn--accent" id="logoutBtn"
+                    style="display: none;">Uitloggen</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="admin-container">
+        <!-- Auth Section -->
+        <div id="auth-section" style="text-align: center; padding: 40px;">
+            <h1>Admin Login</h1>
+            <form id="login-form"
+                style="max-width: 400px; margin: 32px auto; background: white; padding: 32px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="auth-email" required>
+                </div>
+                <div class="form-group">
+                    <label>Wachtwoord</label>
+                    <input type="password" id="auth-password" required>
+                </div>
+                <button type="submit" class="btn btn--accent" style="width: 100%;">Inloggen</button>
+            </form>
+        </div>
+
+        <!-- Admin Panel -->
+        <div id="admin-panel" style="display: none;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+                <h1 style="margin: 0;">Admin Panel</h1>
+                <button onclick="testNotification()" class="btn btn--ghost" id="notif-btn" style="display: none;">
+                    🔔 Test Notificatie
+                </button>
+            </div>
+
+            <div class="admin-tabs">
+                <button class="admin-tab active" onclick="switchTab('news')">📰 Nieuws</button>
+                <button class="admin-tab" onclick="switchTab('teams')">🏀 Teams</button>
+                <button class="admin-tab" onclick="switchTab('matches')">📅 Wedstrijden</button>
+                <button class="admin-tab" onclick="switchTab('sponsors')">⭐ Sponsoren</button>
+                <button class="admin-tab" onclick="switchTab('members')">👥 Lid Aanvragen</button>
+                <button class="admin-tab" onclick="switchTab('contacts')">📧 Contact Berichten</button>
+                <button class="admin-tab" onclick="switchTab('focusgames')">🔴 Focus Games</button>
+            </div>
+
+            <!-- News Tab -->
+            <div id="news-tab" class="tab-content active">
+                <div class="view-switcher">
+                    <button class="view-btn active" onclick="switchView('news', 'add')">➕ Toevoegen</button>
+                    <button class="view-btn" onclick="switchView('news', 'list')">📋 Overzicht</button>
+                </div>
+                <div id="news-add" class="view-content">
+                    <form class="admin-form" id="news-form">
+                        <h2>Nieuw Nieuwsbericht</h2>
+                        <div class="form-group">
+                            <label>Titel *</label>
+                            <input type="text" name="title" required>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Datum *</label>
+                                <input type="date" name="date" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Categorie</label>
+                                <select name="category">
+                                    <option>Wedstrijdverslag</option>
+                                    <option>Clubnieuws</option>
+                                    <option>Evenement</option>
+                                    <option>Algemeen</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Auteur</label>
+                            <input type="text" name="author" placeholder="Bijv. Jan Jansen">
+                        </div>
+                        <div class="form-group">
+                            <label>Korte samenvatting *</label>
+                            <textarea name="excerpt" required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>Volledige artikel *</label>
+                            <textarea name="content" required rows="8"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>Afbeelding URL *</label>
+                            <input type="text" name="image" required placeholder="img/nieuws1.jpg">
+                        </div>
+                        <button type="submit" class="btn btn--accent">Publiceren</button>
+                    </form>
+                </div>
+                <div id="news-list" class="view-content" style="display:none;">
+                    <div class="loading">Laden...</div>
+                </div>
+            </div>
+
+            <!-- Teams Tab -->
+            <div id="teams-tab" class="tab-content">
+                <div class="view-switcher">
+                    <button class="view-btn active" onclick="switchView('teams', 'add')">➕ Toevoegen</button>
+                    <button class="view-btn" onclick="switchView('teams', 'list')">📋 Overzicht</button>
+                </div>
+                <div id="teams-add" class="view-content">
+                    <form class="admin-form" id="teams-form">
+                        <h2>Nieuw Team</h2>
+                        <div class="form-group">
+                            <label>Team naam *</label>
+                            <input type="text" name="name" required>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Coach</label>
+                                <input type="text" name="coach">
+                            </div>
+                            <div class="form-group">
+                                <label>Competitie</label>
+                                <input type="text" name="competition">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Trainingstijden</label>
+                                <input type="text" name="training">
+                            </div>
+                            <div class="form-group">
+                                <label>Aantal spelers</label>
+                                <input type="number" name="playerCount">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Beschrijving</label>
+                            <textarea name="description" rows="4"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>Team foto URL *</label>
+                            <input type="text" name="image" required placeholder="img/team1.jpg">
+                        </div>
+                        <button type="submit" class="btn btn--accent">Team Toevoegen</button>
+                    </form>
+                </div>
+                <div id="teams-list" class="view-content" style="display:none;">
+                    <div class="loading">Laden...</div>
+                </div>
+            </div>
+
+            <!-- Matches Tab -->
+            <div id="matches-tab" class="tab-content">
+                <div class="view-switcher">
+                    <button class="view-btn active" onclick="switchView('matches', 'add')">➕ Toevoegen</button>
+                    <button class="view-btn" onclick="switchView('matches', 'list')">📋 Overzicht</button>
+                </div>
+                <div id="matches-add" class="view-content">
+                    <form class="admin-form" id="matches-form">
+                        <h2>Nieuwe Wedstrijd</h2>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Datum *</label>
+                                <input type="date" name="date" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Tijd</label>
+                                <input type="time" name="time">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Thuisploeg *</label>
+                                <input type="text" name="home" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Uitploeg *</label>
+                                <input type="text" name="away" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Score Thuis (optioneel)</label>
+                                <input type="number" name="homeScore">
+                            </div>
+                            <div class="form-group">
+                                <label>Score Uit (optioneel)</label>
+                                <input type="number" name="awayScore">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Locatie</label>
+                            <input type="text" name="location" placeholder="Sporthal De Vlinder">
+                        </div>
+                        <button type="submit" class="btn btn--accent">Wedstrijd Toevoegen</button>
+                    </form>
+                </div>
+                <div id="matches-list" class="view-content" style="display:none;">
+                    <div class="loading">Laden...</div>
+                </div>
+            </div>
+
+            <!-- Sponsors Tab -->
+            <div id="sponsors-tab" class="tab-content">
+                <div class="view-switcher">
+                    <button class="view-btn active" onclick="switchView('sponsors', 'add')">➕ Toevoegen</button>
+                    <button class="view-btn" onclick="switchView('sponsors', 'list')">📋 Overzicht</button>
+                </div>
+                <div id="sponsors-add" class="view-content">
+                    <form class="admin-form" id="sponsors-form">
+                        <h2>Nieuwe Sponsor</h2>
+                        <div class="form-group">
+                            <label>Sponsor naam *</label>
+                            <input type="text" name="name" required>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Type *</label>
+                                <select name="type" required>
+                                    <option value="gold">Hoofdsponsor (Goud)</option>
+                                    <option value="regular">Reguliere sponsor</option>
+                                    <option value="local">Lokale partner</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Website</label>
+                                <input type="url" name="website">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Logo URL *</label>
+                            <input type="text" name="logo" required placeholder="img/sponsor1.png">
+                        </div>
+                        <button type="submit" class="btn btn--accent">Sponsor Toevoegen</button>
+                    </form>
+                </div>
+                <div id="sponsors-list" class="view-content" style="display:none;">
+                    <div class="loading">Laden...</div>
+                </div>
+            </div>
+
+            <!-- Members Tab (alleen lijst) -->
+            <div id="members-tab" class="tab-content">
+                <div class="loading">Laden...</div>
+            </div>
+
+            <!-- Contact Submissions Tab -->
+            <div id="contacts-tab" class="tab-content">
+                <div class="loading">Laden...</div>
+            </div>
+
+            <div id="focusgames-tab" class="tab-content">
+                <div class="view-switcher">
+                    <button class="view-btn active" onclick="switchView('focusgames', 'add')">➕ Nieuwe Focus Game</button>
+                    <button class="view-btn" onclick="switchView('focusgames', 'list')">📋 Overzicht</button>
+                </div>
+
+                <div id="focusgames-add" class="view-content">
+                    <form class="admin-form" id="focusgame-form">
+                        <h2>🔴 Nieuwe Focus Game Aanmaken</h2>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Thuis Team *</label>
+                                <input type="text" name="home" value="Risne Stars U16" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Uit Team *</label>
+                                <input type="text" name="away" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Datum & Tijd *</label>
+                                <input type="datetime-local" name="datetime" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Locatie</label>
+                                <input type="text" name="location" value="De Reggehal">
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn--accent">Focus Game Aanmaken</button>
+                    </form>
+                </div>
+
+                <div id="focusgames-list" class="view-content" style="display:none;">
+                    <div class="loading">Laden...</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="site-footer">
+        <div class="footer-inner container">
+            <div>&copy; <span id="year"></span> Risne Stars - Admin Panel</div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script type="module" src="/js/pwa-notifications.js"></script>
+    <script type="module" src="/js/push-sender.js"></script>
+    <script src="js/admin-unified.js"></script>
+    <script>
+        // Focus Game Form Handler
+document.getElementById('focusgame-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const fd = new FormData(e.target);
+    
+    try {
+        // Import de functie
+        const { createFocusGame } = await import('./js/live-commentary-service.js');
+        
+        const result = await createFocusGame({
+            home: fd.get('home'),
+            away: fd.get('away'),
+            date: fd.get('datetime'),
+            location: fd.get('location')
+        });
+        
+        if (result.success) {
+            showNotification('✅ Focus Game aangemaakt! Game ID: ' + result.data.id, 'success');
+            e.target.reset();
+            
+            // Toon links
+            alert(`
+✅ Focus Game Aangemaakt!
+
+📺 Publieke viewer:
+${window.location.origin}/live.html?game=${result.data.id}
+
+🎮 Scorer panel:
+${window.location.origin}/live-scorer.html?game=${result.data.id}
+
+Kopieer deze links!
+            `);
+        } else {
+            throw new Error(result.error);
+        }
+    } catch (error) {
+        showNotification('❌ ' + error.message, 'error');
+    }
+});
+
+// Load Focus Games List
+async function loadFocusGamesList() {
+    const { getAllFocusGames, startLiveGame, endLiveGame, deleteFocusGame } = await import('./js/live-commentary-service.js');
+    
+    const container = document.getElementById('focusgames-list');
+    const result = await getAllFocusGames();
+    
+    if (!result.success) {
+        container.innerHTML = '<div class="error-state">Fout bij laden</div>';
+        return;
+    }
+    
+    const games = result.data;
+    
+    if (games.length === 0) {
+        container.innerHTML = '<div class="empty-state">Nog geen focus games</div>';
+        return;
+    }
+    
+    container.innerHTML = `
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Wedstrijd</th>
+                    <th>Datum</th>
+                    <th>Status</th>
+                    <th>Score</th>
+                    <th>Acties</th>
+                </tr>
+            </thead>
+            <tbody>
+                ${games.map(game => `
+                    <tr>
+                        <td>
+                            <strong>${game.home_team}</strong> vs ${game.away_team}<br>
+                            <small style="color: #666;">📍 ${game.location || 'Onbekend'}</small>
+                        </td>
+                        <td>${new Date(game.scheduled_time).toLocaleString('nl-NL')}</td>
+                        <td>
+                            ${game.live 
+                                ? '<span class="status-badge" style="background: #ef4444;">🔴 LIVE</span>' 
+                                : game.ended_at 
+                                ? '<span class="status-badge" style="background: #6b7280;">Afgelopen</span>'
+                                : '<span class="status-badge" style="background: #f59e0b;">Gepland</span>'
+                            }
+                        </td>
+                        <td><strong>${game.home_score} - ${game.away_score}</strong></td>
+                        <td>
+                            ${!game.live && !game.ended_at ? `
+                                <button class="action-btn" style="background: #10b981; color: white;" onclick="startGame('${game.id}')">▶️ Start</button>
+                            ` : ''}
+                            ${game.live ? `
+                                <button class="action-btn" style="background: #ef4444; color: white;" onclick="stopGame('${game.id}')">⏸️ Stop</button>
+                            ` : ''}
+                            <button class="action-btn" onclick="openScorer('${game.id}')">🎮 Scorer</button>
+                            <button class="action-btn" onclick="openViewer('${game.id}')">📺 Viewer</button>
+                            <button class="action-btn btn-delete" onclick="deleteGame('${game.id}')">🗑️</button>
+                        </td>
+                    </tr>
+                `).join('')}
+            </tbody>
+        </table>
+    `;
+}
+
+// Helper functions
+window.startGame = async function(gameId) {
+    const { startLiveGame } = await import('./js/live-commentary-service.js');
+    const result = await startLiveGame(gameId);
+    if (result.success) {
+        showNotification('✅ Game gestart!', 'success');
+        loadFocusGamesList();
+    } else {
+        showNotification('❌ ' + result.error, 'error');
+    }
+};
+
+window.stopGame = async function(gameId) {
+    const { endLiveGame } = await import('./js/live-commentary-service.js');
+    const result = await endLiveGame(gameId);
+    if (result.success) {
+        showNotification('✅ Game gestopt!', 'success');
+        loadFocusGamesList();
+    } else {
+        showNotification('❌ ' + result.error, 'error');
+    }
+};
+
+window.openScorer = function(gameId) {
+    window.open(`/live-scorer.html?game=${gameId}`, '_blank');
+};
+
+window.openViewer = function(gameId) {
+    window.open(`/live.html?game=${gameId}`, '_blank');
+};
+
+window.deleteGame = async function(gameId) {
+    if (!confirm('Weet je zeker dat je deze focus game wilt verwijderen?')) return;
+    
+    const { deleteFocusGame } = await import('./js/live-commentary-service.js');
+    const result = await deleteFocusGame(gameId);
+    if (result.success) {
+        showNotification('✅ Game verwijderd!', 'success');
+        loadFocusGamesList();
+    } else {
+        showNotification('❌ ' + result.error, 'error');
+    }
+};
+    </script>
+</body>
+</html>

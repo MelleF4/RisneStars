@@ -1,0 +1,51 @@
+﻿{
+  "name": "Risne Stars Basketball",
+  "short_name": "Risne Stars",
+  "description": "Basketbalvereniging Rijssen - Nieuws, teams, uitslagen en meer",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0C2340",
+  "theme_color": "#F2C230",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "img/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "img/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": [ "sports", "lifestyle" ],
+  "shortcuts": [
+    {
+      "name": "Laatste nieuws",
+      "short_name": "Nieuws",
+      "description": "Bekijk het laatste nieuws",
+      "url": "/nieuws.html",
+      "icons": [
+        {
+          "src": "img/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Uitslagen",
+      "short_name": "Uitslagen",
+      "description": "Bekijk wedstrijduitslagen",
+      "url": "/uitslagen.html",
+      "icons": [
+        {
+          "src": "img/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="nl">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Over Risne Stars - Missie, visie en kernwaarden van onze basketbalvereniging">
+
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#F2C230">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <link rel="apple-touch-icon" href="/img/icon-192.png">
+
+    <!-- Performance: Resource Hints -->
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="preconnect" href="https://ljaohvfbajnemvowoktw.supabase.co" crossorigin>
+    <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
+    <link rel="dns-prefetch" href="https://ljaohvfbajnemvowoktw.supabase.co">
+
+    <title>Over Ons - Risne Stars</title>
+
+    <!-- Performance: Optimized CSS Loading -->
+    <link rel="preload" href="css/style.css" as="style">
+    <link rel="stylesheet" href="css/style.css" media="print" onload="this.media='all'">
+    <noscript>
+        <link rel="stylesheet" href="css/style.css">
+    </noscript>
+    <style>
+        .hero-small {
+            background: linear-gradient(135deg, var(--blue-900), #0a2440);
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-small::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--gold);
+        }
+
+        .hero-small h1 {
+            font-size: clamp(2rem, 5vw, 3rem);
+            margin-bottom: 16px;
+        }
+
+        .content-section {
+            max-width: 1000px;
+            margin: 0 auto 60px;
+            padding: 0 var(--spacing-md);
+        }
+
+        .mission-vision {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: var(--spacing-lg);
+            margin: 40px 0;
+        }
+
+        @media (min-width: 768px) {
+            .mission-vision {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .info-box {
+            background: linear-gradient(135deg, rgba(242, 194, 48, 0.1), rgba(242, 194, 48, 0.05));
+            padding: 24px;
+            border-radius: 20px;
+            border-left: 6px solid var(--gold);
+            margin: 24px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .strategy-list {
+            background: linear-gradient(135deg, #ffffff, #fffdf5);
+            padding: 32px;
+            border-radius: 20px;
+            border-left: 6px solid var(--gold);
+            margin: 40px 0;
+            box-shadow: 0 4px 20px rgba(11, 35, 60, 0.05);
+        }
+
+        .strategy-list li {
+            padding: 12px 0 12px 40px;
+            position: relative;
+            font-size: 1.1rem;
+            color: var(--blue-900);
+            list-style: none;
+        }
+
+        .strategy-list li:before {
+            content: "🏀";
+            position: absolute;
+            left: 0;
+            font-size: 1.2rem;
+        }
+
+        .team-placeholder {
+            background: rgba(11, 35, 60, 0.03);
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            color: var(--muted);
+            margin: 24px 0;
+            border: 2px dashed rgba(11, 35, 60, 0.1);
+        }
+    </style>
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="/">
+                <img src="img/logo.png" class="brand__logo" alt="Risne Stars logo">
+                <span class="brand__text"><strong>Risne</strong> Stars</span>
+            </a>
+            <nav class="nav" id="nav">
+                <ul class="nav__list">
+                    <li><a href="/" class="nav__link">Home</a></li>
+                    <li><a href="nieuws" class="nav__link">Nieuws</a></li>
+                    <li><a href="uitslagen" class="nav__link">Programma & Uitslagen</a></li>
+                    <li><a href="teams" class="nav__link">Teams</a></li>
+                    <li><a href="sponsors" class="nav__link">Sponsors</a></li>
+                    <li><a href="over-ons" class="nav__link active">Over Ons</a></li>
+                    <li><a href="contact" class="nav__link">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="header-actions">
+                <a href="lid-worden" class="btn btn--accent">Word Lid</a>
+                <button class="burger" id="burger" aria-label="Menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero-small">
+        <div class="container">
+            <h1><strong>Over Risne Stars</strong></h1>
+            <p class="lead">Basketbal in Rijssen sinds 1973</p>
+        </div>
+    </section>
+
+    <section class="panel">
+        <div class="content-section">
+            <!-- Missie & Visie -->
+            <div class="mission-vision">
+                <div class="card">
+                    <h2>🎯 Onze Missie</h2>
+                    <p>Risne Stars biedt een veilige en plezierige sportomgeving voor ieder lid van de vereniging en
+                        houdt basketballen nu en in de toekomst mogelijk.</p>
+                </div>
+
+                <div class="card">
+                    <h2>👁️ Onze Visie</h2>
+                    <p>Voor het voortbestaan van de vereniging zijn actieve leden, sponsors en betrokken en actieve
+                        vrijwilligers onmisbaar. Betrokken vrijwilligers staan hierin centraal.</p>
+                    <p style="margin-top: 12px;">Er wordt geluisterd naar leden, sponsoren, vrijwilligers en omgeving om
+                        het lid blijven, het basketballen, het sponsoren en het blijven inzetten voor de club voor alle
+                        partijen zo aantrekkelijk te houden.</p>
+                </div>
+            </div>
+
+            <!-- Kernwaarden -->
+            <h2 style="text-align: center; margin: 60px 0 32px;">💎 Onze Kernwaarden</h2>
+            <div class="grid-3">
+                <div class="card">
+                    <h3 style="color: var(--blue-600);">🤝 Verbinden</h3>
+                    <p>We brengen mensen samen door sport en creëren een hechte gemeenschap.</p>
+                </div>
+                <div class="card">
+                    <h3 style="color: var(--blue-600);">🛡️ Vertrouwen</h3>
+                    <p>We bouwen op wederzijds vertrouwen tussen leden, vrijwilligers en sponsors.</p>
+                </div>
+                <div class="card">
+                    <h3 style="color: var(--blue-600);">🚀 Vernieuwen</h3>
+                    <p>We blijven ontwikkelen en verbeteren om relevant te blijven.</p>
+                </div>
+            </div>
+
+            <!-- Strategie -->
+            <h2 style="text-align: center; margin: 60px 0 32px;">📋 Strategie 2025-2030</h2>
+            <div class="strategy-list">
+                <h3>De combinatie van missie, visie en kernwaarden heeft geleid tot onderstaande strategische thema's:
+                </h3>
+                <ul>
+                    <li>Betrokken leden en vrijwilligers</li>
+                    <li>Behoud basketbal in Rijssen</li>
+                    <li>Doorontwikkelen samenwerking met partnerclub Landstede Hammers</li>
+                </ul>
+            </div>
+
+            <!-- Bestuur -->
+            <h2 style="margin: 60px 0 24px;">👥 Bestuur</h2>
+            <div id="board-grid" class="grid-3" style="margin-top: 0;">
+                <!-- Wordt gevuld via JS -->
+                <div class="team-placeholder">
+                    <p>Laden...</p>
+                </div>
+            </div>
+
+            <!-- Trainers/Coaches -->
+            <h2 style="margin: 60px 0 24px;">🏀 Trainers & Coaches</h2>
+            <div id="coaches-grid">
+                <!-- Wordt gevuld via JS -->
+                <div class="team-placeholder">
+                    <p>Laden...</p>
+                </div>
+            </div>
+
+            <!-- Scripts -->
+            <script type="module" src="/js/over-ons.js"></script>
+
+            <!-- Vertrouwenspersoon -->
+            <div class="info-box">
+                <h4>🛡️ Vertrouwenscontactpersoon</h4>
+                <p>Risne Stars heeft een vertrouwenscontactpersoon (VCP) voor grensoverschrijdend gedrag.</p>
+                <p style="margin-top: 12px;"><strong>Meer informatie:</strong></p>
+                <ul style="margin-top: 8px;">
+                    <li>📧 Neem contact op via het <a href="lid-worden"
+                            style="color: var(--gold); font-weight: 600;">contactformulier</a></li>
+                    <li>🔗 <a href="https://basketball.nl/kennishub/veilige-sport/vertrouwenscontactpersoon/"
+                            target="_blank" rel="noopener" style="color: var(--gold); font-weight: 600;">Landelijk VCP
+                            Basketball.nl</a></li>
+                </ul>
+            </div>
+
+            <!-- Gedragscodes -->
+            <h2 style="margin: 60px 0 24px;">📜 Gedragscodes</h2>
+            <div class="info-box">
+                <h4>👨‍🏫 Voor Trainers & Coaches</h4>
+                <p>Onze trainers en coaches volgen de gedragscode van het Centrum Veilige Sport.</p>
+                <a href="https://centrumveiligesport.nl/media/1278/gedragscodes-2.pdf" target="_blank" rel="noopener"
+                    class="btn btn--ghost" style="margin-top: 12px;">📄 Bekijk Gedragscode</a>
+            </div>
+
+            <div class="info-box" style="margin-top: 24px;">
+                <h4>🏃 Voor Sporters</h4>
+                <p>Ook onze sporters houden zich aan een gedragscode voor een veilige sportomgeving.</p>
+                <a href="https://centrumveiligesport.nl/media/1280/gedragscodes-4.pdf" target="_blank" rel="noopener"
+                    class="btn btn--ghost" style="margin-top: 12px;">📄 Bekijk Gedragscode</a>
+            </div>
+
+            <!-- Contact -->
+            <div
+                style="margin-top: 60px; padding: 32px; background: linear-gradient(135deg, var(--gold), #f4d06f); border-radius: 14px; text-align: center;">
+                <h3 style="color: var(--blue-900); margin-bottom: 16px;">Vragen of opmerkingen?</h3>
+                <p style="color: var(--blue-900); margin-bottom: 24px;">We horen graag van je!</p>
+                <a href="lid-worden" class="btn" style="background: var(--blue-900); color: white;">✉️ Neem Contact
+                    Op</a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="site-footer">
+        <div class="footer-inner container">
+            <div>&copy; <span id="year"></span> Risne Stars - Basketbalvereniging Rijssen</div>
+        </div>
+    </footer>
+
+    <script src="/pwa-init.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script>
+        // Mobile menu
+        const burger = document.getElementById('burger');
+        const nav = document.getElementById('nav');
+        if (burger && nav) {
+            burger.addEventListener('click', () => {
+                burger.classList.toggle('active');
+                nav.classList.toggle('active');
+            });
+        }
+
+        // Year
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+</body>
+
+</html>

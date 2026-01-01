@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="nl">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Bekijk de uitslagen en het wedstrijdprogramma van Risne Stars">
+
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#F2C230">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <link rel="apple-touch-icon" href="/img/icon-192.png">
+
+    <!-- Performance: Resource Hints -->
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="preconnect" href="https://ljaohvfbajnemvowoktw.supabase.co" crossorigin>
+    <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
+    <link rel="dns-prefetch" href="https://ljaohvfbajnemvowoktw.supabase.co">
+
+    <title>Uitslagen - Risne Stars</title>
+
+    <!-- Performance: Optimized CSS Loading -->
+    <link rel="preload" href="css/style.css" as="style">
+    <link rel="stylesheet" href="css/style.css" media="print" onload="this.media='all'">
+    <noscript>
+        <link rel="stylesheet" href="css/style.css">
+    </noscript>
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <div class="container header-inner">
+                <a class="brand" href="/">
+                    <img src="img/logo.png" class="brand__logo" alt="Risne Stars logo">
+                    <span class="brand__text"><strong>Risne</strong> Stars</span>
+                </a>
+                <nav class="nav" id="nav">
+                    <ul class="nav__list">
+                        <li><a href="/" class="nav__link">Home</a></li>
+                        <li><a href="nieuws" class="nav__link">Nieuws</a></li>
+                        <li><a href="uitslagen" class="nav__link active">Programma & Uitslagen</a></li>
+                        <li><a href="teams" class="nav__link">Teams</a></li>
+                        <li><a href="sponsors" class="nav__link">Sponsors</a></li>
+                        <li><a href="over-ons" class="nav__link">Over Ons</a></li>
+                        <li><a href="contact" class="nav__link">Contact</a></li>
+                    </ul>
+                </nav>
+                <div class="header-actions">
+                    <a href="lid-worden" class="btn btn--accent">Word lid</a>
+                    <button class="burger" id="burger" aria-label="Menu">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+                </div>
+            </div>
+    </header>
+
+    <section class="panel">
+        <div class="container">
+            <h1>Uitslagen 🏀</h1>
+            <div id="match-body"></div>
+
+            <h1 style="margin-top: 48px;">Programma 📅</h1>
+            <div id="program-body"></div>
+        </div>
+    </section>
+
+    <section class="sponsor-banner-section">
+        <div class="container text-center mb-4">
+            <span class="eyebrow">Onze Partners</span>
+        </div>
+        <div class="sponsor-track" id="sponsor-track">
+            <!-- Dynamically populated -->
+        </div>
+    </section>
+
+    <footer class="site-footer">
+        <div class="footer-inner container">
+            <div>&copy; <span id="year"></span> Risne Stars</div>
+        </div>
+    </footer>
+
+    <script src="/pwa-init.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script type="module" src="js/site.js"></script>
+</body>
+
+</html>

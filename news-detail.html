@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="nl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Risne Stars – Nieuws Detail</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="/">
+                <img src="img/logo.png" class="brand__logo" alt="Risne Stars logo">
+                <span class="brand__text"><strong>Risne</strong> Stars</span>
+            </a>
+            <nav class="nav" id="nav">
+                <ul class="nav__list">
+                    <li><a href="/" class="nav__link">Home</a></li>
+                    <li><a href="nieuws" class="nav__link active">Nieuws</a></li>
+                    <li><a href="uitslagen" class="nav__link">Uitslagen</a></li>
+                    <li><a href="teams" class="nav__link">Teams</a></li>
+                    <li><a href="sponsors" class="nav__link">Sponsors</a></li>
+                    <li><a href="over-ons" class="nav__link">Over Ons</a></li>
+                </ul>
+            </nav>
+            <div class="header-actions">
+                <a href="lid-worden" class="btn btn--accent">Word Lid</a>
+                <button class="burger" id="burger" aria-label="Menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <section class="panel">
+        <div class="container">
+            <a href="nieuws" class="back-link">← Terug naar nieuws</a>
+
+            <article class="news-detail" id="news-detail">
+                <div style="text-align: center; padding: 40px;">
+                    <div
+                        style="display: inline-block; width: 50px; height: 50px; border: 4px solid rgba(242, 194, 48, 0.3); border-top-color: var(--gold); border-radius: 50%; animation: spin 1s linear infinite;">
+                    </div>
+                    <p style="margin-top: 16px; color: var(--muted);">Artikel laden...</p>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <footer class="site-footer">
+        <div class="footer-inner container">
+            <div>&copy; <span id="year"></span> Risne Stars</div>
+        </div>
+    </footer>
+
+    <style>
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+
+    <!-- Supabase CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <!-- Direct inline JavaScript - GEEN MODULES -->
+    <script>
+        console.log('🟢 Script start');
+
+        // Supabase setup
+        const { createClient } = supabase;
+        const SUPABASE_URL = 'https://ljaohvfbajnemvowoktw.supabase.co';
+        const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxqYW9odmZiYWpuZW12b3dva3R3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjU2ODQzNDcsImV4cCI6MjA4MTI2MDM0N30.wHZwiG9jDorcyhkExacQKb36OOsVWPYN9_FhEYIIzmg';
+        const supabaseClient = createClient(SUPABASE_URL, SUPABASE_KEY);
+
+        console.log('✅ Supabase client aangemaakt');
+
+        // Get ID from URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const newsId = urlParams.get('id');
+
+        console.log('🔍 Nieuws ID:', newsId);
+
+        if (!newsId) {
+            document.getElementById('news-detail').innerHTML = `
+                    <div style="text-align: center; padding: 60px;">
+                        <h2>⚠️ Geen nieuwsbericht geselecteerd</h2>
+                        <a href="nieuws.html" class="btn btn--accent">← Terug naar nieuws</a>
+                    </div>
+                `;
+        } else {
+            // Load news
+            loadNews(newsId);
+        }
+
+        async function loadNews(id) {
+            try {
+                console.log('📡 Ophalen nieuws...');
+
+                const { data, error } = await supabaseClient
+                    .from('news')
+                    .select('*')
+                    .eq('id', id)
+                    .single();
+
+                if (error) {
+                    console.error('❌ Supabase error:', error);
+                    throw error;
+                }
+
+                console.log('✅ Data ontvangen:', data);
+
+                if (!data) {
+                    throw new Error('Geen data gevonden');
+                }
+
+                // Show the news
+                displayNews(data);
+
+                // Load related news
+                loadRelated(id);
+
+            } catch (error) {
+                console.error('❌ Fout:', error);
+                document.getElementById('news-detail').innerHTML = `
+                        <div style="text-align: center; padding: 60px;">
+                            <h2 style="color: #ef4444;">⚠️ Fout bij laden</h2>
+                            <p style="color: #666;">${error.message}</p>
+                            <a href="nieuws.html" class="btn btn--accent">← Terug naar nieuws</a>
+                        </div>
+                    `;
+            }
+        }
+
+        function displayNews(news) {
+            const container = document.getElementById('news-detail');
+
+            const html = `
+                    <div class="news-detail-header">
+                        <span class="news-category" style="display: inline-block; padding: 6px 12px; background: var(--gold); color: var(--blue-900); border-radius: 6px; font-weight: 700; font-size: 14px; margin-bottom: 16px;">${news.category || 'Nieuws'}</span>
+                        <h1 style="font-size: 2.5rem; margin-bottom: 16px;">${news.title}</h1>
+                        <div style="color: var(--muted); margin-bottom: 24px;">
+                            <span>📅 ${formatDate(news.date)}</span>
+                            <span style="margin-left: 20px;">✍️ ${news.author || 'Risne Stars'}</span>
+                        </div>
+                    </div>
+
+                    <img src="${news.image}" alt="${news.title}" style="width: 100%; border-radius: 12px; margin-bottom: 32px;" onerror="this.src='img/hero.jpg'">
+
+                    <div class="news-content">
+                        <p style="font-size: 1.2rem; line-height: 1.7; margin-bottom: 24px; color: var(--blue-900);">${news.excerpt}</p>
+                        <div style="line-height: 1.8;">${news.content}</div>
+                    </div>
+
+                    <div style="margin-top: 48px; padding: 24px; background: rgba(242, 194, 48, 0.1); border-radius: 12px;">
+                        <h3>Deel dit artikel</h3>
+                        <div style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: 16px;">
+                            <button onclick="shareArticle('facebook')" class="btn btn--ghost">📘 Facebook</button>
+                            <button onclick="shareArticle('twitter')" class="btn btn--ghost">🦅 Twitter</button>
+                            <button onclick="shareArticle('whatsapp')" class="btn btn--ghost">💬 WhatsApp</button>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 48px;">
+                        <h3>Meer nieuws</h3>
+                        <div id="related-news" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px; margin-top: 24px;"></div>
+                    </div>
+                `;
+
+            container.innerHTML = html;
+
+            console.log('✅ Nieuws weergegeven');
+        }
+
+        async function loadRelated(excludeId) {
+            try {
+                const { data, error } = await supabaseClient
+                    .from('news')
+                    .select('*')
+                    .neq('id', excludeId)
+                    .order('date', { ascending: false })
+                    .limit(3);
+
+                if (error) throw error;
+
+                const relatedEl = document.getElementById('related-news');
+                if (relatedEl && data) {
+                    relatedEl.innerHTML = data.map(n => `
+                            <a href="news-detail.html?id=${n.id}" style="text-decoration: none; color: inherit; display: block; background: white; border-radius: 12px; overflow: hidden; border: 2px solid rgba(242, 194, 48, 0.2); transition: transform 0.3s;">
+                                <img src="${n.image}" alt="${n.title}" style="width: 100%; height: 200px; object-fit: cover;" onerror="this.src='img/hero.jpg'">
+                                <div style="padding: 20px;">
+                                    <h4 style="margin-bottom: 8px;">${n.title}</h4>
+                                    <div style="color: var(--muted); font-size: 14px; margin-bottom: 8px;">${formatDate(n.date)}</div>
+                                    <p style="color: var(--muted);">${n.excerpt.substring(0, 100)}...</p>
+                                </div>
+                            </a>
+                        `).join('');
+                }
+            } catch (error) {
+                console.error('Fout bij laden gerelateerd nieuws:', error);
+            }
+        }
+
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            const months = ['januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augustus', 'september', 'oktober', 'november', 'december'];
+            return date.getDate() + ' ' + months[date.getMonth()] + ' ' + date.getFullYear();
+        }
+
+        function shareArticle(platform) {
+            const title = document.querySelector('h1').textContent;
+            const url = window.location.href;
+            let shareUrl = '';
+
+            switch (platform) {
+                case 'facebook':
+                    shareUrl = 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(url);
+                    break;
+                case 'twitter':
+                    shareUrl = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(title) + '&url=' + encodeURIComponent(url);
+                    break;
+                case 'whatsapp':
+                    shareUrl = 'https://wa.me/?text=' + encodeURIComponent(title + ' ' + url);
+                    break;
+            }
+
+            if (shareUrl) {
+                window.open(shareUrl, '_blank', 'width=600,height=400');
+            }
+        }
+
+        // Year in footer
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Mobile menu
+        const burger = document.getElementById('burger');
+        const nav = document.getElementById('nav');
+        if (burger && nav) {
+            burger.addEventListener('click', () => {
+                burger.classList.toggle('active');
+                nav.classList.toggle('active');
+            });
+        }
+    </script>
+</body>
+
+</html>

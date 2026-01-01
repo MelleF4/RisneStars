@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="nl">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Word lid van Risne Stars - Meld je aan voor een proeftraining">
+
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#F2C230">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <link rel="apple-touch-icon" href="/img/icon-192.png">
+
+    <!-- Performance: Resource Hints -->
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="preconnect" href="https://ljaohvfbajnemvowoktw.supabase.co" crossorigin>
+    <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
+    <link rel="dns-prefetch" href="https://ljaohvfbajnemvowoktw.supabase.co">
+
+    <title>Risne Stars – Lid Worden</title>
+
+    <!-- Performance: Optimized CSS Loading -->
+    <link rel="preload" href="css/style.css" as="style">
+    <link rel="stylesheet" href="css/style.css" media="print" onload="this.media='all'">
+    <noscript>
+        <link rel="stylesheet" href="css/style.css">
+    </noscript>
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="/">
+                <img src="img/logo.png" class="brand__logo" alt="Risne Stars logo">
+                <span class="brand__text"><strong>Risne</strong> Stars</span>
+            </a>
+            <nav class="nav" id="nav">
+                <ul class="nav__list">
+                    <li><a href="/" class="nav__link">Home</a></li>
+                    <li><a href="nieuws" class="nav__link">Nieuws</a></li>
+                    <li><a href="uitslagen" class="nav__link">Programma & Uitslagen</a></li>
+                    <li><a href="teams" class="nav__link">Teams</a></li>
+                    <li><a href="sponsors" class="nav__link">Sponsors</a></li>
+                    <li><a href="over-ons" class="nav__link">Over Ons</a></li>
+                    <li><a href="contact" class="nav__link">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="header-actions">
+                <a href="lid-worden" class="btn btn--accent">Word Lid</a>
+                <button class="burger" id="burger" aria-label="Menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <section class="panel">
+        <div class="container">
+            <h1>Lid Worden</h1>
+            <p class="lead">Leuk dat je interesse hebt in basketbal! Vul onderstaand formulier in voor een proeftraining
+                of om je
+                direct aan te melden.</p>
+
+            <div class="card">
+                <form class="join-form" id="registration-form" method="POST">
+                    <p class="mb-3 muted">Vul onderstaand formulier volledig in om je aanmelding te verwerken. Velden
+                        met
+                        een * zijn verplicht.</p>
+
+                    <!-- Persoonlijke Gegevens -->
+                    <fieldset class="form-fieldset">
+                        <legend class="form-legend">Persoonlijke Gegevens</legend>
+
+                        <div class="form-row">
+                            <label>
+                                Voornaam *
+                                <input type="text" name="voornaam" required>
+                            </label>
+                            <label>
+                                Achternaam *
+                                <input type="text" name="achternaam" required>
+                            </label>
+                        </div>
+
+                        <div class="form-row">
+                            <label>
+                                Initialen
+                                <input type="text" name="initialen">
+                            </label>
+                            <label>
+                                Geslacht *
+                                <select name="geslacht" required>
+                                    <option value="">Maak een keuze</option>
+                                    <option value="M">Man</option>
+                                    <option value="V">Vrouw</option>
+                                    <option value="X">Anders</option>
+                                </select>
+                            </label>
+                        </div>
+
+                        <label>
+                            Geboortedatum *
+                            <input type="date" name="geboortedatum" required>
+                        </label>
+                    </fieldset>
+
+                    <!-- Adresgegevens -->
+                    <fieldset class="form-fieldset">
+                        <legend class="form-legend">Adresgegevens</legend>
+
+                        <div class="form-row form-row--2-1">
+                            <label>
+                                Straatnaam *
+                                <input type="text" name="straat" required>
+                            </label>
+                            <label>
+                                Huisnummer *
+                                <input type="text" name="huisnummer" required>
+                            </label>
+                        </div>
+
+                        <div class="form-row form-row--1-2">
+                            <label>
+                                Postcode *
+                                <input type="text" name="postcode" required>
+                            </label>
+                            <label>
+                                Woonplaats *
+                                <input type="text" name="woonplaats" required>
+                            </label>
+                        </div>
+                    </fieldset>
+
+                    <!-- Contactgegevens -->
+                    <fieldset class="form-fieldset">
+                        <legend class="form-legend">Contactgegevens</legend>
+
+                        <label>
+                            E-mailadres *
+                            <input type="email" name="email" required>
+                        </label>
+
+                        <div class="form-row">
+                            <label>
+                                Mobiel *
+                                <input type="tel" name="mobiel" required>
+                            </label>
+                            <label>
+                                Telefoon (vast)
+                                <input type="tel" name="telefoon">
+                            </label>
+                        </div>
+                    </fieldset>
+
+                    <!-- Bankgegevens -->
+                    <fieldset class="form-fieldset">
+                        <legend class="form-legend">Financiële Gegevens</legend>
+                        <p class="mb-2" style="font-size: 0.9rem;">Voor de betaling van de contributie is een machtiging
+                            voor automatische incasso verplicht.</p>
+
+                        <label>
+                            IBAN Rekeningnummer *
+                            <div class="secure-input-wrapper">
+                                <input type="password" name="iban" required placeholder="NL99 RABO 0123 4567 89"
+                                    autocomplete="off" spellcheck="false" id="iban-input">
+                                <button type="button" class="btn-toggle-visibility" aria-label="Toon IBAN"
+                                    onclick="toggleIbanVisibility()">
+                                    👁️
+                                </button>
+                            </div>
+                        </label>
+
+                        <label>
+                            Tenaamstelling Rekening *
+                            <input type="text" name="rekeninghouder" required>
+                        </label>
+                    </fieldset>
+
+                    <!-- Overig -->
+                    <fieldset class="form-fieldset">
+                        <legend class="form-legend">Overig</legend>
+
+                        <label>
+                            Eerdere basketbalervaring?
+                            <textarea name="ervaring" rows="2"
+                                placeholder="Bijv. gespeeld bij vereniging X..."></textarea>
+                        </label>
+
+                        <label>
+                            Opmerkingen
+                            <textarea name="opmerking" rows="3"></textarea>
+                        </label>
+
+                        <div class="checkbox-wrapper">
+                            <input type="checkbox" name="privacy" required id="privacy-check">
+                            <label for="privacy-check">Ik ga akkoord met de verwerking van mijn gegevens voor de
+                                ledenadministratie en machtig Risne Stars om de contributie automatisch af te
+                                schrijven.</label>
+                        </div>
+                    </fieldset>
+
+                    <button class="btn btn--accent" type="submit"
+                        style="width: 100%; font-size: 1.1rem; padding: 18px; margin-top: 24px;">Aanmelding Versturen
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <section class="sponsor-banner-section">
+        <div class="container text-center mb-4">
+            <span class="eyebrow">Onze Partners</span>
+        </div>
+        <div class="sponsor-track" id="sponsor-track">
+            <!-- Dynamically populated -->
+        </div>
+    </section>
+
+    <footer class="site-footer">
+        <div class="footer-inner container">
+            <div>&copy; <span id="year"></span> Risne Stars</div>
+        </div>
+    </footer>
+
+    <script src="/pwa-init.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script type="module" src="js/site.js"></script>
+</body>
+
+</html>

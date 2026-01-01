@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="nl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Neem contact op met Risne Stars of meld je aan als lid">
+
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#F2C230">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <link rel="apple-touch-icon" href="/img/icon-192.png">
+
+    <title>Contact & Lid Worden - Risne Stars</title>
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Leaflet Map -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+
+    <style>
+        /* Tab Styling */
+        .tabs {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 32px;
+            border-bottom: 2px solid rgba(242, 194, 48, 0.2);
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .tab-button {
+            padding: 16px 24px;
+            background: none;
+            border: none;
+            border-bottom: 3px solid transparent;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 1rem;
+            color: var(--muted);
+            transition: all 0.3s;
+            white-space: nowrap;
+            min-height: 48px;
+        }
+
+        .tab-button.active {
+            color: var(--blue-900);
+            border-bottom-color: var(--gold);
+        }
+
+        .tab-button:hover {
+            color: var(--blue-600);
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .contact-info {
+            padding: 8px 0;
+            margin-top: 32px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: start;
+            gap: var(--spacing-md);
+            padding: var(--spacing-md);
+            border-bottom: 1px solid rgba(11, 35, 60, 0.05);
+            background: linear-gradient(135deg, #ffffff, #fffdf5);
+            border-radius: 12px;
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .contact-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .contact-icon {
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .contact-details strong {
+            display: block;
+            color: var(--blue-900);
+            margin-bottom: 4px;
+        }
+
+        .contact-details a {
+            color: var(--blue-600);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .contact-details a:hover {
+            color: var(--gold);
+        }
+
+        @media (max-width: 640px) {
+            .tabs {
+                gap: 8px;
+            }
+
+            .tab-button {
+                padding: 12px 16px;
+                font-size: 0.9375rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="index.html">
+                <img src="img/logo.png" class="brand__logo" alt="Risne Stars logo">
+                <span class="brand__text"><strong>Risne</strong> Stars</span>
+            </a>
+            <nav class="nav" id="nav">
+                <ul class="nav__list">
+                    <li><a href="index.html" class="nav__link">Home</a></li>
+                    <li><a href="nieuws.html" class="nav__link">Nieuws</a></li>
+                    <li><a href="uitslagen.html" class="nav__link">Programma & Uitslagen</a></li>
+                    <li><a href="teams.html" class="nav__link">Teams</a></li>
+                    <li><a href="sponsors.html" class="nav__link">Sponsors</a></li>
+                    <li><a href="over-ons.html" class="nav__link">Over Ons</a></li>
+                    <li><a href="contact.html" class="nav__link active">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="header-actions">
+                <a href="contact.html" class="btn btn--accent">Word Lid</a>
+                <button class="burger" id="burger" aria-label="Menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <section class="panel">
+        <div class="container" style="max-width: 1000px;">
+            <h1>Contact & Lid Worden ⛹️‍♂️</h1>
+            <p class="lead">Heb je vragen of wil je lid worden? Kies hieronder wat je nodig hebt.</p>
+
+            <!-- Tabs -->
+            <div class="tabs">
+                <button class="tab-button active" data-tab="lidworden">
+                    🏀 Word Lid
+                </button>
+                <button class="tab-button" data-tab="contact">
+                    📧 Algemeen Contact
+                </button>
+                <button class="tab-button" data-tab="info">
+                    ℹ️ Contact Info
+                </button>
+            </div>
+
+            <!-- Tab 1: Lid Worden -->
+            <div id="tab-lidworden" class="tab-content active">
+                <h2>Word lid van Risne Stars</h2>
+                <p>Leuk dat je interesse hebt in basketbal! Je kunt je op twee manieren aanmelden als lid van onze
+                    vereniging.</p>
+
+                <div class="grid-3"
+                    style="grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); margin: 32px 0;">
+                    <div class="card">
+                        <h3 style="color: var(--blue-900); margin-bottom: 12px;">Optie 1: Online Aanmelden 💻</h3>
+                        <p style="margin-bottom: 24px;">De snelste manier is via ons online formulier op de website.</p>
+                        <a href="lid-worden" class="btn btn--accent" style="width: 100%; text-align: center;">Naar
+                            Inschrijfformulier &rarr;</a>
+                    </div>
+                    <div class="card">
+                        <h3 style="color: var(--blue-900); margin-bottom: 12px;">Optie 2: Papieren Formulier 📄</h3>
+                        <p style="margin-bottom: 24px;">Vul het formulier in, voeg een pasfoto toe en lever dit in bij
+                            je trainer.</p>
+                        <a href="https://foysprod.blob.core.windows.net/d5221a3b-5d55-471e-b507-a5a2681a29eb/ce58375e-7aba-4be6-a1ee-1dd49bec0486.pdf"
+                            target="_blank" class="btn btn--ghost" style="width: 100%; text-align: center;">Download
+                            Formulier &darr;</a>
+                    </div>
+                </div>
+
+                <h3>Contributieseizoen 2024 / 2025</h3>
+                <p>De contributie bestaat uit een verenigingsdeel (per kwartaal) en een bonddeel (jaarlijks).</p>
+
+                <div class="card" style="overflow-x: auto; margin: 24px 0;">
+                    <table style="width: 100%; border-collapse: collapse; min-width: 500px;">
+                        <thead style="background: var(--blue-900); color: white;">
+                            <tr>
+                                <th style="padding: 16px; text-align: left; border-radius: 12px 0 0 12px;">Categorie
+                                </th>
+                                <th style="padding: 16px; text-align: right;">Vereniging (Kwartaal)</th>
+                                <th style="padding: 16px; text-align: right; border-radius: 0 12px 12px 0;">Bond (Jaar)
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr style="border-bottom: 1px solid rgba(11, 35, 60, 0.05);">
+                                <td style="padding: 16px;">U10 / U12</td>
+                                <td style="padding: 16px; text-align: right; font-weight: 700;">€ 34,50</td>
+                                <td style="padding: 16px; text-align: right;">€ 45,00</td>
+                            </tr>
+                            <tr style="border-bottom: 1px solid rgba(11, 35, 60, 0.05);">
+                                <td style="padding: 16px;">U14 / U16 / U18</td>
+                                <td style="padding: 16px; text-align: right; font-weight: 700;">€ 41,00</td>
+                                <td style="padding: 16px; text-align: right;">€ 67,00</td>
+                            </tr>
+                            <tr style="border-bottom: 1px solid rgba(11, 35, 60, 0.05);">
+                                <td style="padding: 16px;">U20 / U22 / Senioren</td>
+                                <td style="padding: 16px; text-align: right; font-weight: 700;">€ 56,00</td>
+                                <td style="padding: 16px; text-align: right;">€ 88,00*</td>
+                            </tr>
+                            <tr style="border-bottom: 1px solid rgba(11, 35, 60, 0.05);">
+                                <td style="padding: 16px;">Recreanten</td>
+                                <td style="padding: 16px; text-align: right; font-weight: 700;">-</td>
+                                <td style="padding: 16px; text-align: right;">€ 35,00</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 16px;">Donateur</td>
+                                <td style="padding: 16px; text-align: right; font-weight: 700;">€ 24,00</td>
+                                <td style="padding: 16px; text-align: right;">-</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p style="font-size: 0.85rem; color: var(--muted); margin-top: 16px;">* 2e divisie en hoger: + €
+                        25,00 toeslag.</p>
+                </div>
+                <p style="font-size: 0.9rem; color: var(--muted); margin-top: -16px; margin-bottom: 32px;">* 2e divisie
+                    en hoger: + € 25,00 toeslag.</p>
+
+                <div class="card" style="margin-top: 16px;">
+                    <h3 style="font-size: 1.1rem; color: var(--blue-900);">Overige Kosten & Info ℹ️</h3>
+                    <ul style="list-style: none; padding: 0; margin-top: 12px; display: grid; gap: 12px;">
+                        <li style="display: flex; gap: 12px; align-items: start;">
+                            <span style="color: var(--gold); font-size: 1.2rem;">🏀</span>
+                            <span><strong>Inschrijfgeld:</strong> Eenmalig € 10,00 bij aanmelding.</span>
+                        </li>
+                        <li style="display: flex; gap: 12px; align-items: start;">
+                            <span style="color: var(--gold); font-size: 1.2rem;">👕</span>
+                            <span><strong>Kledingfonds:</strong> € 17,50 per jaar (geïnd in december) voor het gebruik
+                                van het tenue.</span>
+                        </li>
+                        <li style="display: flex; gap: 12px; align-items: start;">
+                            <span style="color: var(--gold); font-size: 1.2rem;">🚪</span>
+                            <span><strong>Opzeggen:</strong> Uitsluitend schriftelijk bij de penningmeester, minimaal 1
+                                maand voor einde seizoen (1 juli).</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Tab 2: Algemeen Contact -->
+            <div id="tab-contact" class="tab-content">
+                <h2>Algemeen Contact 📧</h2>
+                <p>Heb je een algemene vraag? Stuur ons een bericht en we nemen zo snel mogelijk contact met je op.</p>
+
+                <div class="card">
+                    <form class="contact-form" id="contact-form">
+                        <label>
+                            Naam *
+                            <input type="text" name="naam" required>
+                        </label>
+
+                        <label>
+                            E-mail *
+                            <input type="email" name="email" required>
+                        </label>
+
+                        <label>
+                            Telefoon
+                            <input type="tel" name="telefoon">
+                        </label>
+
+                        <label>
+                            Onderwerp
+                            <select name="onderwerp">
+                                <option value="algemeen">Algemene vraag</option>
+                                <option value="sponsoring">Sponsoring</option>
+                                <option value="vrijwilliger">Vrijwilliger worden</option>
+                                <option value="trainer">Trainer worden</option>
+                                <option value="anders">Anders</option>
+                            </select>
+                        </label>
+
+                        <label>
+                            Bericht *
+                            <textarea name="bericht" rows="5" required></textarea>
+                        </label>
+
+                        <button class="btn btn--accent" type="submit">Bericht versturen</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Tab 3: Contact Info -->
+            <div id="tab-info" class="tab-content">
+                <h2>Contactgegevens</h2>
+                <p>Je kunt ons op verschillende manieren bereiken:</p>
+
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <div class="contact-icon">📧</div>
+                        <div class="contact-details">
+                            <strong>E-mail</strong>
+                            <a href="mailto:info@risnestars.nl">info@risnestars.nl</a>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">💰</div>
+                        <div class="contact-details">
+                            <strong>Sponsoring</strong>
+                            <a href="mailto:sponsors@risnestars.nl">sponsors@risnestars.nl</a><br>
+                            <a href="tel:+31651405906">Eddy Rouwendal: 06-51405906</a>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">🏀</div>
+                        <div class="contact-details">
+                            <strong>Trainingslocatie</strong>
+                            Sporthal De Reggehal<br>
+                            Rijssen
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">📱</div>
+                        <div class="contact-details">
+                            <strong>Social Media</strong>
+                            Volg ons voor het laatste nieuws en updates
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">⏰</div>
+                        <div class="contact-details">
+                            <strong>Trainingstijden</strong>
+                            Maandag en Woensdag avond<br>
+                            <small style="color: var(--muted);">Tijden verschillen per team - zie Teams pagina</small>
+                        </div>
+                    </div>
+
+                    <!-- Interactive Map -->
+                    <div class="map-container-wrapper">
+                        <h3>Onze Locatie 📍</h3>
+                        <div id="contact-map"></div>
+                        <p style="margin-top: 12px; font-size: 0.9rem; color: var(--muted);">
+                            <strong>Sporthal De Reggehal</strong><br>
+                            Nieuwlandsweg 1, 7461 VP Rijssen
+                        </p>
+                    </div>
+
+                    <!-- Push Notifications Groundwork -->
+                    <div class="card notification-card">
+                        <div style="display: flex; gap: 16px; align-items: center;">
+                            <div style="font-size: 2rem;">🔔</div>
+                            <div>
+                                <h3>Blijf op de hoogte!</h3>
+                                <p>Ontvang direct meldingen van wedstrijdverslagen en clubnieuws op je toestel.</p>
+                                <button id="subscribe-push" class="btn btn--accent"
+                                    style="padding: 8px 16px; font-size: 0.85rem;">
+                                    Meldingen Inschakelen
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card" style="margin-top: 24px;">
+                    <h3>🛡️ Vertrouwenspersoon</h3>
+                    <p>Risne Stars heeft een vertrouwenscontactpersoon (VCP) voor grensoverschrijdend gedrag.</p>
+                    <p style="margin-top: 12px;">
+                        <strong>Meer informatie:</strong><br>
+                        • Neem contact op via het contactformulier<br>
+                        • <a href="https://basketball.nl/kennishub/veilige-sport/vertrouwenscontactpersoon/"
+                            target="_blank" rel="noopener" style="color: var(--gold-dark); font-weight: 700;">Landelijk
+                            VCP
+                            Basketball.nl</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="sponsor-banner-section">
+        <div class="container text-center mb-4">
+            <span class="eyebrow">Onze Partners</span>
+        </div>
+        <div class="sponsor-track" id="sponsor-track">
+            <!-- Dynamically populated -->
+        </div>
+    </section>
+
+    <footer class="site-footer">
+        <div class="footer-inner container">
+            <div>&copy; <span id="year"></span> Risne Stars - Basketbalvereniging Rijssen</div>
+        </div>
+    </footer>
+
+    <script src="/pwa-init.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script type="module" src="js/site.js"></script>
+
+    <script>
+        // Tab Switching
+        document.querySelectorAll('.tab-button').forEach(button => {
+            button.addEventListener('click', () => {
+                const targetTab = button.dataset.tab;
+
+                // Remove active from all
+                document.querySelectorAll('.tab-button').forEach(btn => btn.classList.remove('active'));
+                document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+
+                // Add active to clicked
+                button.classList.add('active');
+                document.getElementById(`tab-${targetTab}`).classList.add('active');
+            });
+        });
+
+        // Mobile menu
+        const burger = document.getElementById('burger');
+        const nav = document.getElementById('nav');
+        if (burger && nav) {
+            burger.addEventListener('click', () => {
+                burger.classList.toggle('active');
+                nav.classList.toggle('active');
+            });
+        }
+
+        // Year
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Form submissions are handled by site.js
+
+        // Initialize Map
+        function initMap() {
+            const reggehal = [52.30223083496094, 6.52568244934082];
+            const map = L.map('contact-map').setView(reggehal, 15);
+
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+            }).addTo(map);
+
+            const marker = L.marker(reggehal).addTo(map);
+            marker.bindPopup("<b>Sporthal De Reggehal</b><br>Thuishaven van Risne Stars.").openPopup();
+
+            // Fix for map not rendering correctly in hidden tab
+            document.querySelector('[data-tab="info"]').addEventListener('click', () => {
+                setTimeout(() => {
+                    map.invalidateSize();
+                }, 100);
+            });
+        }
+
+        // Push Subscription Handler
+        const subscribeBtn = document.getElementById('subscribe-push');
+        if (subscribeBtn) {
+            subscribeBtn.addEventListener('click', async () => {
+                if (window.requestNotificationPermission) {
+                    const granted = await window.requestNotificationPermission();
+                    if (granted) {
+                        subscribeBtn.textContent = '✅ Ingeschakeld';
+                        subscribeBtn.disabled = true;
+                        subscribeBtn.style.background = '#10b981';
+                        subscribeBtn.style.color = 'white';
+                    }
+                }
+            });
+        }
+
+        // Initialize components
+        document.addEventListener('DOMContentLoaded', () => {
+            initMap();
+        });
+    </script>
+</body>
+
+</html>
